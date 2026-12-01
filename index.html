@@ -17,8 +17,13 @@
   <meta name="twitter:image" content="https://kcmimarlik.com/cekmekoy-villa-kapak.jpg">
   <link rel="icon" type="image/png" href="favicon-black.png">
 <title>KC Mimarlık | Klinik, Eczane, Villa ve Kentsel Dönüşüm Projeleri – Çekmeköy, İstanbul</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="image" href="dis-klinigi-projesi-dis-cephe-aksam.webp" imagesrcset="dis-klinigi-projesi-dis-cephe-aksam-800.webp 800w, dis-klinigi-projesi-dis-cephe-aksam.webp 1312w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
 html { scroll-behavior: smooth; }
@@ -60,7 +65,7 @@ section { padding: 100px 60px; }
 .about-text p { color: #aaa; line-height: 1.8; margin-bottom: 30px; }
 .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .about-stats div h3 { font-size: 32px; color: #d4af37; margin-bottom: 4px; }
-.about-stats div p { font-size: 13px; color: #888; margin: 0; }
+.about-stats div p { font-size: 13px; color: #aaa; margin: 0; }
 .services { background: #090909; }
 .services-header { text-align: center; max-width: 620px; margin: 0 auto 60px auto; }
 .services-header .eyebrow { justify-content: center; }
@@ -72,7 +77,7 @@ section { padding: 100px 60px; }
 .service-card i { font-size: 26px; color: #d4af37; margin-bottom: 22px; display: block; transition: transform 0.4s ease; }
 .service-card:hover i { transform: rotate(-8deg) scale(1.1); }
 .service-card h3 { font-size: 19px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 12px; }
-.service-card p { font-size: 14px; color: #999; line-height: 1.7; }
+.service-card p { font-size: 14px; color: #b0b0b0; line-height: 1.7; }
 .process { background: #0d0d0d; }
 .process-header { max-width: 560px; margin-bottom: 60px; }
 .process-header h2 { font-size: 32px; margin-bottom: 16px; }
@@ -80,8 +85,8 @@ section { padding: 100px 60px; }
 .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
 .process-step { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; }
 .process-step .num { font-family: 'Fraunces', serif; font-size: 30px; color: #d4af37; display: block; margin-bottom: 14px; }
-.process-step h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-.process-step p { font-size: 13px; color: #888; line-height: 1.6; }
+.process-step h3 { font-family: 'Plus Jakarta Sans', sans-serif;  font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.process-step p { font-size: 13px; color: #aaa; line-height: 1.6; }
 .projects { background: #090909; }
 .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; flex-wrap: wrap; gap: 20px; }
 .projects-header h2 { font-size: 32px; }
@@ -100,18 +105,19 @@ section { padding: 100px 60px; }
 .contact-info p { color: #aaa; margin-bottom: 30px; line-height: 1.6; }
 .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
 .info-item i { font-size: 20px; color: #d4af37; margin-top: 4px; }
-.info-item div h4 { font-size: 15px; color: #fff; margin-bottom: 4px; }
+.info-item div h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;  font-size: 15px; color: #fff; margin-bottom: 4px; }
 .info-item div p, .info-item div a { font-size: 14px; color: #aaa; text-decoration: none; transition: color 0.3s; }
 .info-item div a:hover { color: #fff; }
 .map-container { width: 100%; height: 380px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
 .map-container iframe { width: 100%; height: 100%; border: none; }
-.footer-bottom { max-width: 1300px; margin: 60px auto 0 auto; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; color: #666; font-size: 13px; flex-wrap: wrap; gap: 10px; }
+.footer-bottom { max-width: 1300px; margin: 60px auto 0 auto; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; color: #a0a0a0; font-size: 13px; flex-wrap: wrap; gap: 10px; }
 .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s cubic-bezier(.2,.7,.3,1), transform 0.8s cubic-bezier(.2,.7,.3,1); }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
 .services-grid .reveal.in-view, .process-steps .reveal.in-view, .projects-grid .reveal.in-view { transition-delay: var(--delay, 0s); }
 .hero-slides { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; }
 .hero-slides img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4); opacity: 0; animation: heroFade 18s infinite; transform: scale(1); }
-.hero-slides img:nth-child(1) { animation-delay: 0s; }
+.hero-slides img:nth-child(1) { animation-name: heroFadeFirst; animation-delay: 0s; opacity: 1; }
+@keyframes heroFadeFirst { 0% { opacity: 1; transform: scale(1); } 30% { opacity: 1; transform: scale(1.08); } 34% { opacity: 0; transform: scale(1.08); } 96% { opacity: 0; transform: scale(1); } 100% { opacity: 1; transform: scale(1); } }
 .hero-slides img:nth-child(2) { animation-delay: 6s; }
 .hero-slides img:nth-child(3) { animation-delay: 12s; }
 @keyframes heroFade { 0% { opacity: 0; transform: scale(1); } 4% { opacity: 1; } 30% { opacity: 1; transform: scale(1.08); } 34% { opacity: 0; transform: scale(1.08); } 100% { opacity: 0; } }
@@ -192,12 +198,12 @@ header.site-header { padding: 18px 24px; }
 .rating { display: flex; align-items: center; gap: 14px; }
 .rating b { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 500; color: #fff; line-height: 1; }
 .rating .stars { color: #f4c542; font-size: 18px; letter-spacing: 2px; }
-.rating small { display: block; color: #999; font-size: 13px; margin-top: 4px; }
+.rating small { display: block; color: #b0b0b0; font-size: 13px; margin-top: 4px; }
 .reviews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .review { background: #111; border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 26px 24px; display: flex; flex-direction: column; }
 .review .stars { color: #f4c542; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; }
 .review p { color: #d6d6d6; font-size: 14.5px; line-height: 1.75; flex: 1; }
-.review .who { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #999; }
+.review .who { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #b0b0b0; }
 .review .who b { color: #fff; font-weight: 600; }
 .review .tag { font-size: 11px; color: #d4af37; border: 1px solid rgba(212,175,55,0.4); border-radius: 20px; padding: 3px 9px; }
 .reviews-more { text-align: center; margin-top: 34px; }
@@ -317,9 +323,9 @@ header.site-header { padding: 18px 24px; }
 
 <section class="hero" style="padding-left:0;padding-right:0;">
 <div class="hero-slides">
-<img src="dis-klinigi-projesi-dis-cephe-aksam.jpg" alt="KC Mimarlık diş kliniği projesi">
-<img src="hero-1-cekmekoy-villa.jpg" alt="KC Mimarlık Çekmeköy villa projesi">
-<img src="eczane-projesi-dis-cephe.jpg" alt="KC Mimarlık eczane projesi">
+<img src="dis-klinigi-projesi-dis-cephe-aksam.webp" srcset="dis-klinigi-projesi-dis-cephe-aksam-800.webp 800w, dis-klinigi-projesi-dis-cephe-aksam.webp 1312w" sizes="100vw" width="1312" height="816" fetchpriority="high" alt="KC Mimarlık diş kliniği projesi">
+<img src="hero-1-cekmekoy-villa.webp" srcset="hero-1-cekmekoy-villa-800.webp 800w, hero-1-cekmekoy-villa.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="low" alt="KC Mimarlık Çekmeköy villa projesi">
+<img src="eczane-projesi-dis-cephe.webp" srcset="eczane-projesi-dis-cephe-800.webp 800w, eczane-projesi-dis-cephe.webp 1312w" sizes="100vw" width="1312" height="816" fetchpriority="low" alt="KC Mimarlık eczane projesi">
 </div>
 <div class="hero-overlay"></div>
 <div class="hero-content">
@@ -342,12 +348,12 @@ header.site-header { padding: 18px 24px; }
 <h2>Hangi projeyi yapıyorsanız, tasarımdan teslime yanınızdayız</h2>
 </div>
 <div class="expertise-grid">
-<a href="dis-klinigi-projesi.html" class="exp-card reveal" style="--delay:0.00s"><img src="dis-klinigi-projesi-dis-cephe-gunduz-kart.jpg" loading="lazy" alt="Diş Kliniği & Sağlık - KC Mimarlık"><div class="exp-text"><h3>Diş Kliniği &amp; Sağlık</h3><p>2-4 üniteli klinik, poliklinik ve muayenehane. Ruhsata uygun yerleşim, sterilizasyon ve röntgen odası.</p><span class="exp-more">İncele →</span></div></a>
-<a href="eczane-projesi.html" class="exp-card reveal" style="--delay:0.06s"><img src="eczane-projesi-kapak-kart.jpg" loading="lazy" alt="Eczane - KC Mimarlık"><div class="exp-text"><h3>Eczane</h3><p>Ruhsat koşullarına uygun yerleşim, reçete bankosu, raf, reyon, cephe ve tabela tasarımı.</p><span class="exp-more">İncele →</span></div></a>
-<a href="kentsel-donusum-projesi.html" class="exp-card reveal" style="--delay:0.12s"><img src="maltepe-esentepe-havuz-kart.jpg" loading="lazy" alt="Kentsel Dönüşüm - KC Mimarlık"><div class="exp-text"><h3>Kentsel Dönüşüm</h3><p>Riskli yapı sonrası avan proje, arsa payı hesabı, Yarısı Bizden süreçlerinde destek.</p><span class="exp-more">İncele →</span></div></a>
-<a href="villa-projesi.html" class="exp-card reveal" style="--delay:0.18s"><img src="cekmekoy-villa-gun-batimi-genel-gorunus-kart.jpg" loading="lazy" alt="Villa & Konut - KC Mimarlık"><div class="exp-text"><h3>Villa &amp; Konut</h3><p>Müstakil ev, villa ve site projeleri; konseptten ruhsat ve uygulamaya.</p><span class="exp-more">İncele →</span></div></a>
-<a href="projeler.html" class="exp-card reveal" style="--delay:0.24s"><img src="maya-firin-pastane-projesi-1-kart.jpg" loading="lazy" alt="Ticari Mekân - KC Mimarlık"><div class="exp-text"><h3>Ticari Mekân</h3><p>Kafe, pastane, restoran, kuaför, güzellik merkezi ve mağaza iç mimarisi.</p><span class="exp-more">İncele →</span></div></a>
-<a href="ruhsat-projesi.html" class="exp-card reveal" style="--delay:0.30s"><img src="maltepe-esentepe-kat-plani-1.jpg" loading="lazy" alt="Ruhsat Projesi & Kroki - KC Mimarlık"><div class="exp-text"><h3>Ruhsat Projesi &amp; Kroki</h3><p>Mimari proje ve ruhsat süreci; klinik ve eczane ruhsatı için kroki çizimi.</p><span class="exp-more">İncele →</span></div></a>
+<a href="dis-klinigi-projesi.html" class="exp-card reveal" style="--delay:0.00s"><img src="dis-klinigi-projesi-dis-cephe-gunduz-kart.webp" loading="lazy" alt="Diş Kliniği & Sağlık - KC Mimarlık"><div class="exp-text"><h3>Diş Kliniği &amp; Sağlık</h3><p>2-4 üniteli klinik, poliklinik ve muayenehane. Ruhsata uygun yerleşim, sterilizasyon ve röntgen odası.</p><span class="exp-more">İncele →</span></div></a>
+<a href="eczane-projesi.html" class="exp-card reveal" style="--delay:0.06s"><img src="eczane-projesi-kapak-kart.webp" loading="lazy" alt="Eczane - KC Mimarlık"><div class="exp-text"><h3>Eczane</h3><p>Ruhsat koşullarına uygun yerleşim, reçete bankosu, raf, reyon, cephe ve tabela tasarımı.</p><span class="exp-more">İncele →</span></div></a>
+<a href="kentsel-donusum-projesi.html" class="exp-card reveal" style="--delay:0.12s"><img src="maltepe-esentepe-havuz-kart.webp" loading="lazy" alt="Kentsel Dönüşüm - KC Mimarlık"><div class="exp-text"><h3>Kentsel Dönüşüm</h3><p>Riskli yapı sonrası avan proje, arsa payı hesabı, Yarısı Bizden süreçlerinde destek.</p><span class="exp-more">İncele →</span></div></a>
+<a href="villa-projesi.html" class="exp-card reveal" style="--delay:0.18s"><img src="cekmekoy-villa-gun-batimi-genel-gorunus-kart.webp" loading="lazy" alt="Villa & Konut - KC Mimarlık"><div class="exp-text"><h3>Villa &amp; Konut</h3><p>Müstakil ev, villa ve site projeleri; konseptten ruhsat ve uygulamaya.</p><span class="exp-more">İncele →</span></div></a>
+<a href="projeler.html" class="exp-card reveal" style="--delay:0.24s"><img src="maya-firin-pastane-projesi-1-kart.webp" loading="lazy" alt="Ticari Mekân - KC Mimarlık"><div class="exp-text"><h3>Ticari Mekân</h3><p>Kafe, pastane, restoran, kuaför, güzellik merkezi ve mağaza iç mimarisi.</p><span class="exp-more">İncele →</span></div></a>
+<a href="ruhsat-projesi.html" class="exp-card reveal" style="--delay:0.30s"><img src="maltepe-esentepe-kat-plani-1-800.webp" loading="lazy" alt="Ruhsat Projesi & Kroki - KC Mimarlık"><div class="exp-text"><h3>Ruhsat Projesi &amp; Kroki</h3><p>Mimari proje ve ruhsat süreci; klinik ve eczane ruhsatı için kroki çizimi.</p><span class="exp-more">İncele →</span></div></a>
 </div>
 </div>
 </section>
@@ -359,11 +365,11 @@ header.site-header { padding: 18px 24px; }
 <a href="projeler.html" class="btn-view-all">Tüm Projeleri Gör</a>
 </div>
 <div class="projects-grid">
-<a href="dis-klinigi-projesi.html" class="project-card reveal" style="--delay:0.00s"><img src="dis-klinigi-projesi-dis-cephe-gunduz.jpg" loading="lazy" alt="Diş Kliniği Projesi"><span>Diş Kliniği Projesi</span></a>
-<a href="bkc-dis-klinigi.html" class="project-card reveal" style="--delay:0.08s"><small>TAMAMLANDI</small><img src="bkc-gercek-bekleme.jpg" loading="lazy" alt="BKC Diş Kliniği tamamlanmış bekleme alanı"><span>BKC Diş Kliniği</span></a>
-<a href="eczane-projesi.html" class="project-card reveal" style="--delay:0.16s"><img src="eczane-projesi-kapak-kart.jpg" loading="lazy" alt="Eczane Projesi"><span>Eczane Projesi</span></a>
-<a href="maltepe-esentepe-sitesi.html" class="project-card reveal" style="--delay:0.24s"><img src="maltepe-esentepe-havuz-kart.jpg" loading="lazy" alt="Maltepe Esentepe Sitesi"><span>Maltepe Esentepe Sitesi</span></a>
-<a href="cekmekoy-villa-projesi.html" class="project-card reveal" style="--delay:0.32s"><img src="cekmekoy-villa-gun-batimi-genel-gorunus-kart.jpg" loading="lazy" alt="Çekmeköy Villa Projesi"><span>Çekmeköy Villa Projesi</span></a>
+<a href="dis-klinigi-projesi.html" class="project-card reveal" style="--delay:0.00s"><img src="dis-klinigi-projesi-dis-cephe-gunduz.webp" srcset="dis-klinigi-projesi-dis-cephe-gunduz-800.webp 800w, dis-klinigi-projesi-dis-cephe-gunduz.webp 1312w" sizes="(max-width: 968px) 100vw, 640px" loading="lazy" alt="Diş Kliniği Projesi"><span>Diş Kliniği Projesi</span></a>
+<a href="bkc-dis-klinigi.html" class="project-card reveal" style="--delay:0.08s"><small>TAMAMLANDI</small><img src="bkc-gercek-bekleme.webp" loading="lazy" alt="BKC Diş Kliniği tamamlanmış bekleme alanı"><span>BKC Diş Kliniği</span></a>
+<a href="eczane-projesi.html" class="project-card reveal" style="--delay:0.16s"><img src="eczane-projesi-kapak-kart.webp" loading="lazy" alt="Eczane Projesi"><span>Eczane Projesi</span></a>
+<a href="maltepe-esentepe-sitesi.html" class="project-card reveal" style="--delay:0.24s"><img src="maltepe-esentepe-havuz-kart.webp" loading="lazy" alt="Maltepe Esentepe Sitesi"><span>Maltepe Esentepe Sitesi</span></a>
+<a href="cekmekoy-villa-projesi.html" class="project-card reveal" style="--delay:0.32s"><img src="cekmekoy-villa-gun-batimi-genel-gorunus-kart.webp" loading="lazy" alt="Çekmeköy Villa Projesi"><span>Çekmeköy Villa Projesi</span></a>
 </div>
 </div>
 </section>
@@ -372,11 +378,11 @@ header.site-header { padding: 18px 24px; }
 <div class="section-inner built-wrap">
 <div class="built-media reveal">
 <div class="vid" onclick="var v=this.querySelector('video');v.controls=true;v.play();this.querySelector('.play').remove();">
-<video src="BKC%20Di%C5%9F%20Klini%C4%9Fi%E2%80%99nin%20proje%20ve%20uygulamas%C4%B1n%C4%B1%20KC%20Mimarl%C4%B1k%20olarak%20anahtar%20teslim%20%C5%9Fekilde%20tamamlad%C4%B1k.%20.mp4" poster="bkc-gercek-resepsiyon.jpg" preload="none" playsinline></video>
+<video src="BKC%20Di%C5%9F%20Klini%C4%9Fi%E2%80%99nin%20proje%20ve%20uygulamas%C4%B1n%C4%B1%20KC%20Mimarl%C4%B1k%20olarak%20anahtar%20teslim%20%C5%9Fekilde%20tamamlad%C4%B1k.%20.mp4" poster="bkc-gercek-resepsiyon.webp" preload="none" playsinline></video>
 <div class="play"><span><i class="fa-solid fa-play"></i></span></div>
 </div>
-<img src="bkc-gercek-koridor.jpg" loading="lazy" alt="BKC Diş Kliniği koridor - tamamlanmış uygulama">
-<img src="bkc-gercek-tedavi.jpg" loading="lazy" alt="BKC Diş Kliniği tedavi odası - tamamlanmış uygulama">
+<img src="bkc-gercek-koridor.webp" loading="lazy" alt="BKC Diş Kliniği koridor - tamamlanmış uygulama">
+<img src="bkc-gercek-tedavi.webp" loading="lazy" alt="BKC Diş Kliniği tedavi odası - tamamlanmış uygulama">
 </div>
 <div class="built-text reveal">
 <div class="eyebrow">Tamamlanan İş</div>
@@ -409,7 +415,7 @@ header.site-header { padding: 18px 24px; }
 </section>
 
 <section class="tour-band">
-<img class="bg" src="dis-klinigi-projesi-resepsiyon.jpg" alt="" loading="lazy">
+<img class="bg" src="dis-klinigi-projesi-resepsiyon.webp" alt="" loading="lazy">
 <div class="section-inner reveal">
 <div class="eyebrow" style="justify-content:center">360° Sanal Tur</div>
 <h2>Projenizi yapılmadan önce gezin</h2>
@@ -429,11 +435,11 @@ header.site-header { padding: 18px 24px; }
 <p>Her proje aynı titiz süreçten geçer; böylece süreç boyunca şeffaflık ve kontrol hep sizde kalır.</p>
 </div>
 <div class="process-steps">
-<div class="process-step reveal" style="--delay:0s"><span class="num">01</span><h4>Ön Görüşme</h4><p>İhtiyaç, bütçe ve zaman planının netleştirilmesi.</p></div>
-<div class="process-step reveal" style="--delay:0.1s"><span class="num">02</span><h4>Konsept Tasarım</h4><p>Mekân kurgusu ve ilk tasarım alternatiflerinin sunumu.</p></div>
-<div class="process-step reveal" style="--delay:0.2s"><span class="num">03</span><h4>Detay Projelendirme</h4><p>Malzeme, statik ve tesisat detaylarının netleştirilmesi.</p></div>
-<div class="process-step reveal" style="--delay:0.3s"><span class="num">04</span><h4>Uygulama</h4><p>Saha organizasyonu ve düzenli ilerleme raporlaması.</p></div>
-<div class="process-step reveal" style="--delay:0.4s"><span class="num">05</span><h4>Teslim</h4><p>Son kontroller sonrası anahtar teslim proje devri.</p></div>
+<div class="process-step reveal" style="--delay:0s"><span class="num">01</span><h3>Ön Görüşme</h3><p>İhtiyaç, bütçe ve zaman planının netleştirilmesi.</p></div>
+<div class="process-step reveal" style="--delay:0.1s"><span class="num">02</span><h3>Konsept Tasarım</h3><p>Mekân kurgusu ve ilk tasarım alternatiflerinin sunumu.</p></div>
+<div class="process-step reveal" style="--delay:0.2s"><span class="num">03</span><h3>Detay Projelendirme</h3><p>Malzeme, statik ve tesisat detaylarının netleştirilmesi.</p></div>
+<div class="process-step reveal" style="--delay:0.3s"><span class="num">04</span><h3>Uygulama</h3><p>Saha organizasyonu ve düzenli ilerleme raporlaması.</p></div>
+<div class="process-step reveal" style="--delay:0.4s"><span class="num">05</span><h3>Teslim</h3><p>Son kontroller sonrası anahtar teslim proje devri.</p></div>
 </div>
 </div>
 </section>
@@ -441,8 +447,8 @@ header.site-header { padding: 18px 24px; }
 <section class="about">
 <div class="section-inner about-wrapper">
 <div class="about-images reveal">
-<img class="about-img-1" src="hakkimizda-1.jpg" alt="KC Mimarlık Mokka Coffee Roasters kafe projesi" loading="lazy">
-<img class="about-img-2" src="hakkimizda-2.jpg" alt="KC Mimarlık Lila Kuaför iç mekân" loading="lazy">
+<img class="about-img-1" src="hakkimizda-1.webp" alt="KC Mimarlık Mokka Coffee Roasters kafe projesi" loading="lazy">
+<img class="about-img-2" src="hakkimizda-2.webp" alt="KC Mimarlık Lila Kuaför iç mekân" loading="lazy">
 </div>
 <div class="about-text reveal">
 <div class="eyebrow">Biz Kimiz</div>
@@ -469,18 +475,18 @@ header.site-header { padding: 18px 24px; }
 <div class="contact-info">
 <h2>İletişim Bilgileri</h2>
 <p>Projeleriniz hakkında görüşmek, sorularınızı iletmek veya ofisimizi ziyaret etmek için aşağıdaki kanallardan bize ulaşabilirsiniz.</p>
-<div class="info-item"><i class="fa-solid fa-location-dot"></i><div><h4>Ofis Adresi</h4><p>Merkez mah. Ferah sk. No:7 D:5, Çekmeköy / İstanbul</p></div></div>
-<div class="info-item"><i class="fa-solid fa-phone"></i><div><h4>Telefon</h4><p><a href="tel:05325861108">0532 586 11 08</a></p></div></div>
-<div class="info-item"><i class="fa-solid fa-envelope"></i><div><h4>E-Posta</h4><p><a href="mailto:kadir@kcmimarlik.com">kadir@kcmimarlik.com</a></p></div></div>
-<div class="info-item"><i class="fa-brands fa-whatsapp"></i><div><h4>WhatsApp Destek</h4><p><a href="https://wa.me/905325861108" target="_blank" rel="noopener">0532 586 11 08 üzerinden yazın</a></p></div></div>
+<div class="info-item"><i class="fa-solid fa-location-dot"></i><div><h3>Ofis Adresi</h3><p>Merkez mah. Ferah sk. No:7 D:5, Çekmeköy / İstanbul</p></div></div>
+<div class="info-item"><i class="fa-solid fa-phone"></i><div><h3>Telefon</h3><p><a href="tel:05325861108">0532 586 11 08</a></p></div></div>
+<div class="info-item"><i class="fa-solid fa-envelope"></i><div><h3>E-Posta</h3><p><a href="mailto:kadir@kcmimarlik.com">kadir@kcmimarlik.com</a></p></div></div>
+<div class="info-item"><i class="fa-brands fa-whatsapp"></i><div><h3>WhatsApp Destek</h3><p><a href="https://wa.me/905325861108" target="_blank" rel="noopener">0532 586 11 08 üzerinden yazın</a></p></div></div>
 </div>
 <div class="map-container">
-<iframe src="https://www.google.com/maps?q=Cekmekoy%20KC%20Mimarlik%2C%20Merkez%20Mah.%20Ferah%20Sk.%20No%3A7%20D%3A5%20Cekmekoy%20Istanbul&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe title="KC Mimarlık ofis konumu haritası" src="https://www.google.com/maps?q=Cekmekoy%20KC%20Mimarlik%2C%20Merkez%20Mah.%20Ferah%20Sk.%20No%3A7%20D%3A5%20Cekmekoy%20Istanbul&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
 </div>
 <div class="footer-bottom">
 <p>&copy; 2026 KC Mimarlık. Tüm hakları saklıdır.</p>
-<p class="svc-links" style="display:flex;gap:16px;flex-wrap:wrap;"><a href="villa-projesi.html" style="color:#999;text-decoration:none;">Villa Projesi</a><a href="kentsel-donusum-projesi.html" style="color:#999;text-decoration:none;">Kentsel Dönüşüm</a><a href="ruhsat-projesi.html" style="color:#999;text-decoration:none;">Ruhsat Projesi</a></p>
+<p class="svc-links" style="display:flex;gap:16px;flex-wrap:wrap;"><a href="villa-projesi.html" style="color:#b0b0b0;text-decoration:none;">Villa Projesi</a><a href="kentsel-donusum-projesi.html" style="color:#b0b0b0;text-decoration:none;">Kentsel Dönüşüm</a><a href="ruhsat-projesi.html" style="color:#b0b0b0;text-decoration:none;">Ruhsat Projesi</a></p>
 </div>
 </section>
 
