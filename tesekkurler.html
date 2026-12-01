@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="favicon-black.png">
+<title>Mesajınız Alındı | KC Mimarlık</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+html { scroll-behavior: smooth; }
+body { width: 100%; background-color: #0d0d0d; color: #f5f5f5; overflow-x: hidden; }
+h1, h2, h3, .display { font-family: 'Fraunces', serif; font-weight: 500; }
+header.site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 22px 60px; background: rgba(13,13,13,0.55); backdrop-filter: blur(8px); }
+header.site-header .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+header.site-header .logo-badge { width: 62px; height: 64px; overflow: hidden; position: relative; background: transparent; flex-shrink: 0; }
+header.site-header .logo-img { position: absolute; width: 127px; height: 80px; left: -33.5px; top: -5.7px; max-width: none; }
+header.site-header .logo-text { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; color: #fff; letter-spacing: 1px; }
+header.site-header nav a { color: #eee; margin-left: 30px; text-decoration: none; font-size: 15px; font-weight: 500; }
+header.site-header nav a.active { color: #d4af37; }
+  .menu-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 34px; height: 34px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 210; }
+  .menu-toggle span { display: block; width: 100%; height: 2px; background: #f5f5f5; border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+  .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #d4af37; font-weight: 600; margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 30px; height: 1px; background: #d4af37; }
+section { padding: 100px 60px; }
+.section-inner { max-width: 1300px; margin: 0 auto; }
+.page-hero { padding: 190px 60px 60px 60px; background: #0d0d0d; text-align: center; }
+.page-hero .eyebrow { justify-content: center; }
+.page-hero .eyebrow::after { content: ""; width: 30px; height: 1px; background: #d4af37; }
+.page-hero h1 { font-size: 44px; margin-bottom: 16px; }
+.page-hero p { color: #aaa; max-width: 700px; margin: 0 auto; font-weight: 300; font-size: 16px; line-height: 1.7; }
+.form-section { background: #090909; }
+.form-wrapper { max-width: 720px; margin: 0 auto; }
+.form-wrapper .services-header { margin-bottom: 40px; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-form .full { grid-column: 1 / -1; }
+.contact-form label { display: block; font-size: 13px; color: #aaa; margin-bottom: 8px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 14px 16px; background: #131313; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: #f5f5f5; font-size: 15px; font-family: inherit; }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #d4af37; }
+.contact-form textarea { resize: vertical; min-height: 140px; }
+.contact-form button { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 15px 38px; background: #d4af37; color: #0d0d0d; border: none; border-radius: 4px; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer; transition: background 0.3s, transform 0.3s; }
+.contact-form button:hover { background: #e8c34f; transform: translateY(-2px); }
+.services-header { text-align: center; max-width: 640px; margin: 0 auto 60px auto; }
+.services-header .eyebrow { justify-content: center; }
+.services-header .eyebrow::after { content: ""; width: 30px; height: 1px; background: #d4af37; }
+.services-header h2 { font-size: 32px; }
+.contact-footer { padding: 100px 40px 40px 40px; background: #060606; border-top: 1px solid rgba(255,255,255,0.1); }
+.contact-wrapper { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.contact-info h2 { font-size: 30px; margin-bottom: 20px; }
+.contact-info p { color: #aaa; margin-bottom: 30px; line-height: 1.6; }
+.info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+.info-item i { font-size: 20px; color: #d4af37; margin-top: 4px; }
+.info-item div h4 { font-size: 15px; color: #fff; margin-bottom: 4px; }
+.info-item div p, .info-item div a { font-size: 14px; color: #aaa; text-decoration: none; transition: color 0.3s; }
+.info-item div a:hover { color: #fff; }
+.map-container { width: 100%; height: 380px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+.map-container iframe { width: 100%; height: 100%; border: none; }
+.footer-bottom { max-width: 1300px; margin: 60px auto 0 auto; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; color: #666; font-size: 13px; flex-wrap: wrap; gap: 10px; }
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s cubic-bezier(.2,.7,.3,1), transform 0.8s cubic-bezier(.2,.7,.3,1); }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+.whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 999; transition: transform 0.3s; }
+.whatsapp-float:hover { transform: scale(1.1); }
+@media (max-width: 968px) {
+section { padding: 70px 20px; }
+header.site-header { padding: 18px 24px; }
+.page-hero { padding: 140px 20px 40px 20px; }
+.page-hero h1 { font-size: 32px; }
+.contact-form { grid-template-columns: 1fr; }
+.contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .menu-toggle { display: flex; }
+  header.site-header nav { position: fixed; top: 0; right: -280px; width: 260px; height: 100vh; margin: 0; padding: 90px 30px; background: #0d0d0d; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; transition: right 0.35s ease; box-shadow: -10px 0 30px rgba(0,0,0,0.5); z-index: 150; overflow-y: auto; }
+  header.site-header nav.open { right: 0; }
+  header.site-header nav a { margin-left: 0; width: 100%; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+.thanks-icon { width: 76px; height: 76px; margin: 0 auto 28px auto; border-radius: 50%; border: 1px solid #d4af37; display: flex; align-items: center; justify-content: center; color: #d4af37; font-size: 30px; }
+.thanks-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+.thanks-actions a { padding: 14px 30px; border-radius: 4px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 0.3s, transform 0.3s; }
+.thanks-actions .primary { background: #d4af37; color: #0d0d0d; }
+.thanks-actions .primary:hover { background: #e8c34f; transform: translateY(-2px); }
+.thanks-actions .ghost { border: 1px solid rgba(255,255,255,0.25); color: #f5f5f5; }
+.thanks-actions .ghost:hover { border-color: #d4af37; color: #d4af37; }
+.page-hero.thanks { padding-bottom: 120px; }
+</style>
+
+</head>
+<body>
+<header class="site-header">
+<a href="index.html" class="logo"><span class="logo-badge"><img src="logo.png" alt="KC Mimarlık logo" class="logo-img"></span><span class="logo-text">KC MİMARLIK</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menü"><span></span><span></span><span></span></button>
+<nav id="siteNav">
+<a href="index.html">Ana Sayfa</a>
+<a href="projeler.html">Projeler</a>
+<a href="blog.html">Blog</a>
+<a href="hakkimizda.html">Hakkımızda</a>
+<a href="iletisim.html">İletişim</a>
+</nav>
+</header>
+
+<section class="page-hero thanks">
+<div class="section-inner">
+<div class="thanks-icon"><i class="fa-solid fa-check"></i></div>
+<div class="eyebrow">Teşekkürler</div>
+<h1>Mesajınız Bize Ulaştı</h1>
+<p>Projenizle ilgili mesajınız için teşekkür ederiz. En kısa sürede, genellikle aynı gün içinde size dönüş yapacağız. Acil bir konu varsa bizi hemen arayabilir ya da WhatsApp'tan yazabilirsiniz.</p>
+<div class="thanks-actions">
+<a href="projeler.html" class="primary">Projelerimizi İnceleyin</a>
+<a href="https://wa.me/905325861108" target="_blank" rel="noopener" class="ghost"><i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp</a>
+<a href="tel:+905325861108" class="ghost"><i class="fa-solid fa-phone"></i>&nbsp; 0532 586 11 08</a>
+</div>
+</div>
+</section>
+
+<section class="contact-footer" id="iletisim-bilgileri">
+<div class="contact-wrapper">
+<div class="contact-info">
+<h2>İletişim Bilgileri</h2>
+<p>Projeleriniz hakkında görüşmek, sorularınızı iletmek veya ofisimizi ziyaret etmek için aşağıdaki kanallardan bize ulaşabilirsiniz.</p>
+<div class="info-item"><i class="fa-solid fa-location-dot"></i><div><h4>Ofis Adresi</h4><p>Merkez mah. Ferah sk. No:7 D:5, Çekmeköy / İstanbul</p></div></div>
+<div class="info-item"><i class="fa-solid fa-phone"></i><div><h4>Telefon</h4><p><a href="tel:05325861108">0532 586 11 08</a></p></div></div>
+<div class="info-item"><i class="fa-solid fa-envelope"></i><div><h4>E-Posta</h4><p><a href="mailto:kadir@kcmimarlik.com">kadir@kcmimarlik.com</a></p></div></div>
+<div class="info-item"><i class="fa-brands fa-whatsapp"></i><div><h4>WhatsApp Destek</h4><p><a href="https://wa.me/905325861108" target="_blank" rel="noopener">0532 586 11 08 üzerinden yazın</a></p></div></div>
+</div>
+<div class="map-container">
+<iframe src="https://www.google.com/maps?q=Cekmekoy%20KC%20Mimarlik%2C%20Merkez%20Mah.%20Ferah%20Sk.%20No%3A7%20D%3A5%20Cekmekoy%20Istanbul&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2026 KC Mimarlık. Tüm hakları saklıdır.</p>
+<p class="svc-links" style="display:flex;gap:16px;flex-wrap:wrap;"><a href="villa-projesi.html" style="color:#999;text-decoration:none;">Villa Projesi</a><a href="kentsel-donusum-projesi.html" style="color:#999;text-decoration:none;">Kentsel Dönüşüm</a><a href="ruhsat-projesi.html" style="color:#999;text-decoration:none;">Ruhsat Projesi</a></p>
+</div>
+</section>
+
+<a href="https://wa.me/905325861108" target="_blank" rel="noopener" class="whatsapp-float"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+const revealItems = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('in-view');
+revealObserver.unobserve(entry.target);
+}
+});
+}, { threshold: 0.15 });
+revealItems.forEach(item => revealObserver.observe(item));
+</script>
+  <script>var menuToggle = document.getElementById('menuToggle');
+    var siteNav = document.getElementById('siteNav');
+    if (menuToggle && siteNav) {
+      menuToggle.addEventListener('click', function () {
+        menuToggle.classList.toggle('open');
+        siteNav.classList.toggle('open');
+      });
+      siteNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menuToggle.classList.remove('open');
+          siteNav.classList.remove('open');
+        });
+      });
+    }</script>
+</body>
+</html>
