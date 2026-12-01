@@ -19,10 +19,8 @@
 <title>KC Mimarlık | Klinik, Eczane, Villa ve Kentsel Dönüşüm Projeleri – Çekmeköy, İstanbul</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preload" as="image" href="dis-klinigi-projesi-dis-cephe-aksam.webp" imagesrcset="dis-klinigi-projesi-dis-cephe-aksam-800.webp 800w, dis-klinigi-projesi-dis-cephe-aksam.webp 1312w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -324,8 +322,8 @@ header.site-header { padding: 18px 24px; }
 <section class="hero" style="padding-left:0;padding-right:0;">
 <div class="hero-slides">
 <img src="dis-klinigi-projesi-dis-cephe-aksam.webp" srcset="dis-klinigi-projesi-dis-cephe-aksam-800.webp 800w, dis-klinigi-projesi-dis-cephe-aksam.webp 1312w" sizes="100vw" width="1312" height="816" fetchpriority="high" alt="KC Mimarlık diş kliniği projesi">
-<img src="hero-1-cekmekoy-villa.webp" srcset="hero-1-cekmekoy-villa-800.webp 800w, hero-1-cekmekoy-villa.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="low" alt="KC Mimarlık Çekmeköy villa projesi">
-<img src="eczane-projesi-dis-cephe.webp" srcset="eczane-projesi-dis-cephe-800.webp 800w, eczane-projesi-dis-cephe.webp 1312w" sizes="100vw" width="1312" height="816" fetchpriority="low" alt="KC Mimarlık eczane projesi">
+<img data-src="hero-1-cekmekoy-villa.webp" data-srcset="hero-1-cekmekoy-villa-800.webp 800w, hero-1-cekmekoy-villa.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="low" alt="KC Mimarlık Çekmeköy villa projesi">
+<img data-src="eczane-projesi-dis-cephe.webp" data-srcset="eczane-projesi-dis-cephe-800.webp 800w, eczane-projesi-dis-cephe.webp 1312w" sizes="100vw" width="1312" height="816" fetchpriority="low" alt="KC Mimarlık eczane projesi">
 </div>
 <div class="hero-overlay"></div>
 <div class="hero-content">
@@ -481,7 +479,7 @@ header.site-header { padding: 18px 24px; }
 <div class="info-item"><i class="fa-brands fa-whatsapp"></i><div><h3>WhatsApp Destek</h3><p><a href="https://wa.me/905325861108" target="_blank" rel="noopener">0532 586 11 08 üzerinden yazın</a></p></div></div>
 </div>
 <div class="map-container">
-<iframe title="KC Mimarlık ofis konumu haritası" src="https://www.google.com/maps?q=Cekmekoy%20KC%20Mimarlik%2C%20Merkez%20Mah.%20Ferah%20Sk.%20No%3A7%20D%3A5%20Cekmekoy%20Istanbul&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe title="KC Mimarlık ofis konumu haritası" loading="lazy" src="https://www.google.com/maps?q=Cekmekoy%20KC%20Mimarlik%2C%20Merkez%20Mah.%20Ferah%20Sk.%20No%3A7%20D%3A5%20Cekmekoy%20Istanbul&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
 </div>
 <div class="footer-bottom">
@@ -541,5 +539,13 @@ counters.forEach(c => counterObserver.observe(c));
     });
     }</script>
 <div class="mobile-bar"><a href="tel:+905325861108" class="call"><i class="fa-solid fa-phone"></i> Hemen Ara</a><a href="https://wa.me/905325861108" target="_blank" rel="noopener" class="wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'; document.head.appendChild(l);
+    document.querySelectorAll('.hero-slides img[data-src]').forEach(function (im) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; });
+  }, 200);
+});
+</script>
 </body>
 </html>
