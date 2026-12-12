@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon-black.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+html { scroll-behavior: smooth; }
+body { width: 100%; background-color: #0d0d0d; color: #f5f5f5; overflow-x: hidden; }
+h1, h2, h3, .display { font-family: 'Fraunces', serif; font-weight: 500; }
+header.site-header {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 60px; background: rgba(13,13,13,0.55); backdrop-filter: blur(8px);
+}
+header.site-header .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+header.site-header .logo-badge { width: 62px; height: 64px; overflow: hidden; position: relative; background: transparent; flex-shrink: 0; }
+header.site-header .logo-img { position: absolute; width: 127px; height: 80px; left: -33.5px; top: -5.7px; max-width: none; }
+header.site-header .logo-text { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; color: #fff; letter-spacing: 1px; }
+header.site-header nav a { color: #eee; margin-left: 30px; text-decoration: none; font-size: 15px; font-weight: 500; }
+header.site-header nav a.active { color: #d4af37; }
+    .menu-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 34px; height: 34px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 210; }
+    .menu-toggle span { display: block; width: 100%; height: 2px; background: #f5f5f5; border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #d4af37; font-weight: 600; margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 30px; height: 1px; background: #d4af37; }
+section { padding: 100px 60px; }
+.section-inner { max-width: 1300px; margin: 0 auto; }
+.breadcrumb { padding: 150px 60px 0 60px; font-size: 13px; color: #888; }
+.breadcrumb a { color: #888; text-decoration: none; }
+.breadcrumb a:hover { color: #d4af37; }
+.breadcrumb span { color: #d4af37; }
+.project-title-block { padding: 30px 60px 50px 60px; }
+.project-title-block h1 { font-size: 42px; margin-bottom: 18px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: #d4af37; text-decoration: none; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+.back-link:hover { color: #fff; }
+.project-cover { width: 100%; height: 520px; overflow: hidden; padding: 0 60px; }
+.project-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.project-cover.video-embed iframe { width: 100%; height: 100%; border-radius: 6px; }
+.project-gallery-section { background: #090909; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery-grid img { width: 100%; height: 280px; object-fit: cover; border-radius: 6px; transition: transform 0.4s ease; }
+.gallery-grid a { display: block; overflow: hidden; border-radius: 6px; }
+.gallery-grid a:hover img { transform: scale(1.06); }
+.contact-footer { padding: 100px 40px 40px 40px; background: #060606; border-top: 1px solid rgba(255,255,255,0.1); }
+.contact-wrapper { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.contact-info h2 { font-size: 30px; margin-bottom: 20px; }
+.contact-info p { color: #aaa; margin-bottom: 30px; line-height: 1.6; }
+.info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+.info-item i { font-size: 20px; color: #d4af37; margin-top: 4px; }
+.info-item div h4 { font-size: 15px; color: #fff; margin-bottom: 4px; }
+.info-item div p, .info-item div a { font-size: 14px; color: #aaa; text-decoration: none; transition: color 0.3s; }
+.info-item div a:hover { color: #fff; }
+.map-container { width: 100%; height: 380px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+.map-container iframe { width: 100%; height: 100%; border: none; }
+.footer-bottom { max-width: 1300px; margin: 60px auto 0 auto; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; color: #666; font-size: 13px; flex-wrap: wrap; gap: 10px; }
+.whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 999; transition: transform 0.3s; }
+.whatsapp-float:hover { transform: scale(1.1); }
+@media (max-width: 968px) {
+    section { padding: 70px 20px; }
+    header.site-header { padding: 18px 24px; }
+    .breadcrumb { padding: 120px 20px 0 20px; }
+    .project-title-block { padding: 20px 20px 30px 20px; }
+    .project-title-block h1 { font-size: 30px; }
+    .project-cover { padding: 0 20px; height: 280px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .menu-toggle { display: flex; }
+    header.site-header nav { position: fixed; top: 0; right: -280px; width: 260px; height: 100vh; margin: 0; padding: 90px 30px; background: #0d0d0d; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; transition: right 0.35s ease; box-shadow: -10px 0 30px rgba(0,0,0,0.5); z-index: 150; overflow-y: auto; }
+    header.site-header nav.open { right: 0; }
+    header.site-header nav a { margin-left: 0; width: 100%; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+
+.project-meta-bar { display:flex; flex-wrap:wrap; gap:50px; padding:0 60px 45px 60px; }
+.project-meta-bar .meta-item { display:flex; flex-direction:column; gap:6px; }
+.project-meta-bar .meta-item .meta-label { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#888; }
+.project-meta-bar .meta-item .meta-value { font-size:16px; color:#f5f5f5; font-weight:600; }
+.project-description { padding:60px 60px 10px 60px; max-width:900px; }
+.project-description h2 { font-size:26px; margin-bottom:18px; }
+.project-description p { font-size:15px; line-height:1.8; color:#ccc; }
+.lightbox-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5,5,5,0.95); z-index: 500; align-items: center; justify-content: center; }
+.lightbox-overlay.open { display: flex; }
+.lightbox-content { position: relative; max-width: 90%; max-height: 90%; display: flex; align-items: center; justify-content: center; }
+.lightbox-content img { max-width: 100%; max-height: 90vh; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); user-select: none; cursor: grab; }
+.lightbox-close { position: absolute; top: 24px; right: 30px; width: 44px; height: 44px; background: rgba(255,255,255,0.08); border: none; border-radius: 50%; color: #f5f5f5; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s; z-index: 510; }
+.lightbox-close:hover { background: #d4af37; color: #0d0d0d; }
+.lightbox-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; background: rgba(255,255,255,0.08); border: none; border-radius: 50%; color: #f5f5f5; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s; z-index: 510; }
+.lightbox-arrow:hover { background: #d4af37; color: #0d0d0d; }
+.lightbox-arrow.prev { left: 20px; }
+.lightbox-arrow.next { right: 20px; }
+.lightbox-counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #ccc; font-size: 13px; letter-spacing: 1px; }
+@media (max-width: 768px) { .lightbox-arrow { width: 40px; height: 40px; font-size: 18px; } .lightbox-close { width: 38px; height: 38px; top: 14px; right: 14px; } }
+</style>
+<style>
+.svc-body { padding:20px 60px 40px 60px; max-width:960px; }
+.svc-body h2 { font-size:28px; margin:50px 0 18px 0; }
+.svc-body p { font-size:16px; line-height:1.85; color:#ccc; margin-bottom:16px; }
+.svc-body ul, .svc-body ol { margin:0 0 16px 22px; color:#ccc; line-height:1.9; font-size:16px; }
+.svc-body li { margin-bottom:6px; }
+.svc-body li strong { color:#f5f5f5; }
+.svc-body a { color:#d4af37; }
+.faq-item { border-top:1px solid rgba(255,255,255,0.1); padding:22px 0; }
+.faq-item h3 { font-size:19px; margin-bottom:10px; }
+.cta-box { margin:60px 60px 0 60px; max-width:960px; padding:40px; background:#131313; border:1px solid rgba(212,175,55,0.35); border-radius:8px; }
+.cta-box h2 { font-size:26px; margin-bottom:12px; }
+.cta-box p { color:#bbb; margin-bottom:24px; line-height:1.7; }
+.cta-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.cta-btns a { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:4px; font-weight:600; text-decoration:none; font-size:15px; }
+.cta-btns .wa { background:#25d366; color:#fff; }
+.cta-btns .tel { border:1px solid #d4af37; color:#d4af37; }
+.project-cover video { width:100%; height:100%; object-fit:cover; border-radius:6px; background:#000; }
+.svc-links a { color:#999; text-decoration:none; } .svc-links a:hover { color:#d4af37; }
+@media (max-width: 968px) { .svc-body { padding:10px 20px 30px 20px; } .cta-box { margin:40px 20px 0 20px; padding:26px; } }
+</style>
+
+    <meta name="description" content="Eski villanızı lüks bir eve dönüştürmek için plan, akıllı ev sistemleri, cephe kaplaması, doğrama, mobilya ve aydınlatmada nelere dikkat edilmeli? Acarkent ve Beykoz Konakları örneğiyle.">
+    <link rel="canonical" href="https://kcmimarlik.com/blog-eski-villayi-luks-villaya-donusturme.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Eski Villayı Lüks Hale Getirmek: Villa Yenileme Rehberi | KC Mimarlık">
+    <meta property="og:description" content="Eski villanızı lüks bir eve dönüştürmek için plan, akıllı ev sistemleri, cephe kaplaması, doğrama, mobilya ve aydınlatmada nelere dikkat edilmeli? Acarkent ve Beykoz Konakları örneğiyle.">
+    <meta property="og:image" content="https://kcmimarlik.com/cekmekoy-villa-havuz-terasi.jpg">
+    <meta property="og:url" content="https://kcmimarlik.com/blog-eski-villayi-luks-villaya-donusturme.html">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Eski Villayı Lüks Hale Getirmek: Villa Yenileme Rehberi | KC Mimarlık">
+    <meta name="twitter:description" content="Eski villanızı lüks bir eve dönüştürmek için plan, akıllı ev sistemleri, cephe kaplaması, doğrama, mobilya ve aydınlatmada nelere dikkat edilmeli? Acarkent ve Beykoz Konakları örneğiyle.">
+    <meta name="twitter:image" content="https://kcmimarlik.com/cekmekoy-villa-havuz-terasi.jpg">
+<title>Eski Villayı Lüks Hale Getirmek: Villa Yenileme Rehberi | KC Mimarlık</title>
+
+<style>
+.article-meta { color:#888; font-size:14px; margin-top:6px; display:flex; gap:18px; flex-wrap:wrap; }
+.article-meta span i { color:#d4af37; margin-right:6px; }
+.svc-body .lead { font-size:18px; color:#e6e6e6; line-height:1.8; }
+.svc-body .note { font-size:14px; color:#999; border-left:2px solid #d4af37; padding:8px 14px; background:#121212; }
+.toc { background:#121212; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:22px 26px; margin:30px 0; }
+.toc strong { display:block; color:#d4af37; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+.toc ol { margin:0 0 0 20px !important; }
+.toc a { color:#ddd !important; text-decoration:none; }
+.toc a:hover { color:#d4af37 !important; }
+.svc-body figure { margin:30px 0; }
+.svc-body figure img { width:100%; border-radius:6px; display:block; }
+.svc-body figcaption { font-size:13px; color:#888; margin-top:10px; }
+.svc-body h2 { scroll-margin-top:110px; }
+.related { margin:40px 60px 0 60px; max-width:960px; }
+.related h3 { font-size:20px; margin-bottom:16px; }
+.blog-list { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:10px 60px 40px 60px; }
+@media (max-width:1200px){ .blog-list{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:900px){ .blog-list{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){ .blog-list{grid-template-columns:1fr;} }
+.blog-card { display:block; background:#121212; border:1px solid rgba(255,255,255,0.07); border-radius:8px; overflow:hidden; text-decoration:none; color:#f5f5f5; transition:transform .3s, border-color .3s; }
+.blog-card:hover { transform:translateY(-4px); border-color:rgba(212,175,55,0.45); }
+.blog-card img { width:100%; height:190px; object-fit:cover; display:block; }
+.blog-card .bc-body { padding:22px; }
+.blog-card .bc-cat { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#d4af37; font-weight:600; }
+.blog-card h2 { font-size:19px; line-height:1.35; margin:10px 0 12px; }
+.blog-card p { color:#aaa; font-size:14.5px; line-height:1.7; }
+.blog-card .bc-meta { color:#777; font-size:13px; margin-top:14px; }
+.blog-intro { padding:0 60px 20px 60px; max-width:960px; color:#bbb; line-height:1.8; font-size:16px; }
+@media (max-width:968px){ .related{margin:30px 20px 0 20px;} .blog-list{padding:10px 20px 30px 20px;} .blog-intro{padding:0 20px 20px 20px;} }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Eski Villayı Lüks Villaya Dönüştürmek: Yenilemede Nelere Yatırım Yapılmalı?",
+ "description": "Eski villanızı lüks bir eve dönüştürmek için plan, akıllı ev sistemleri, cephe kaplaması, doğrama, mobilya ve aydınlatmada nelere dikkat edilmeli? Acarkent ve Beykoz Konakları örneğiyle.",
+ "image": "https://kcmimarlik.com/cekmekoy-villa-havuz-terasi.jpg",
+ "datePublished": "2026-12-12",
+ "dateModified": "2026-12-12",
+ "inLanguage": "tr-TR",
+ "mainEntityOfPage": "https://kcmimarlik.com/blog-eski-villayi-luks-villaya-donusturme.html",
+ "author": {
+  "@type": "Organization",
+  "name": "KC Mimarlık",
+  "url": "https://kcmimarlik.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "KC Mimarlık",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://kcmimarlik.com/logo.png"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Eski villayı yenilemek mi, yıkıp yeniden yapmak mı mantıklı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Taşıyıcı sistem sağlamsa ve imar hakkınızı zaten büyük ölçüde kullanıyorsanız kapsamlı yenileme genellikle daha hızlı ve ekonomiktir. Yapı yorgunsa veya arsanın imar hakkı mevcut evden belirgin şekilde fazlaysa yeniden yapımı da hesaplamak gerekir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Akıllı ev sistemi için duvarları kırmak gerekir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kablolu sistemler (örneğin KNX) en sağlam çözümdür ve kapsamlı yenilemede tesisatla birlikte kurulması idealdir. Kırım istemiyorsanız kablosuz sistemlerle aydınlatma, perde ve iklimlendirme kontrolü büyük ölçüde sağlanabilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Villa sitesinde cephe kaplamasını değiştirebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Çoğu villa sitesinde dış görünüşü etkileyen değişiklikler site yönetiminin onayına bağlıdır; bazı durumlarda belediye izni de gerekebilir. Malzeme ve rengi seçmeden önce yönetimle konuşmak gerekir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Villa yenileme ne kadar sürer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kapsama göre değişir. Sadece mutfak ve banyolar birkaç haftada bitebilirken, tesisat, cephe ve bahçeyi de kapsayan bir yenileme birkaç ay sürebilir. Projenin önceden bitmiş olması süreyi ciddi şekilde kısaltır."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Ana Sayfa",
+   "item": "https://kcmimarlik.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://kcmimarlik.com/blog.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Eski Villayı Lüks Villaya Dönüştürmek: Yenilemede Nelere Yatırım Yapılmalı?",
+   "item": "https://kcmimarlik.com/blog-eski-villayi-luks-villaya-donusturme.html"
+  }
+ ]
+}
+</script>
+<!-- Meta Pixel + Google Ads (Meta yalnızca onaydan sonra; Google, onay modu ile her ziyarette çerezsiz başlar) -->
+<script>
+(function () {
+  var PIXEL_ID = '1770887377321868', KEY = 'kc_cerez_onay';
+  var AW_ID = 'AW-16859334869', AW_FORM = AW_ID + '/uoy0COHF2MMdENWRlOc-', AW_ILETISIM = AW_ID + '/5-lxCOTF2MMdENWRlOc-';
+  try {
+    var g = new URLSearchParams(location.search).get('gclid');
+    if (g) sessionStorage.setItem('kc_gclid', g);
+  } catch (e) {}
+  function loadGoogle(granted) {
+    if (window.gtag) return;
+    var st = granted ? 'granted' : 'denied';
+    try {
+      var sg = sessionStorage.getItem('kc_gclid');
+      if (sg && !/[?&]gclid=/.test(location.search)) {
+        history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'gclid=' + encodeURIComponent(sg) + location.hash);
+      }
+    } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: st, ad_user_data: st, ad_personalization: st, analytics_storage: st });
+    gtag('set', 'url_passthrough', true);
+    gtag('js', new Date());
+    gtag('config', AW_ID);
+    var t = document.createElement('script'); t.async = true;
+    t.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW_ID;
+    document.head.appendChild(t);
+    if (/tesekkurler\.html$/.test(location.pathname)) gtag('event', 'conversion', { send_to: AW_FORM });
+  }
+  function grantGoogle() {
+    if (window.gtag) gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+  }
+  function loadPixel() {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+    if (/tesekkurler\.html$/.test(location.pathname)) fbq('track', 'Lead');
+  }
+  function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+    if (!a) return;
+    if (window.fbq) fbq('track', 'Contact', { method: a.href.indexOf('tel:') === 0 ? 'telefon' : 'whatsapp' });
+    if (window.gtag) gtag('event', 'conversion', { send_to: AW_ILETISIM });
+  });
+  function banner() {
+    var d = document.createElement('div');
+    d.id = 'kc-cerez';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', 'Çerez bilgilendirmesi');
+    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#151515;color:#eee;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:16px 18px;font:14px/1.55 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)';
+    d.innerHTML = 'Sitemizi geliştirmek ve reklamlarımızın etkisini ölçmek için çerezler kullanıyoruz. Kabul ederseniz Meta (Facebook/Instagram) ve Google reklam ölçüm çerezleri yüklenir. Reddederseniz çerez kullanılmaz; Google’a yalnızca çerezsiz, anonim ölçüm sinyali gider.' +
+      '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">' +
+      '<button type="button" data-c="1" style="padding:10px 18px;border:0;border-radius:4px;background:#d4af37;color:#111;font-weight:600;cursor:pointer">Kabul et</button>' +
+      '<button type="button" data-c="0" style="padding:10px 18px;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:transparent;color:#eee;cursor:pointer">Reddet</button></div>';
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      setChoice(b.getAttribute('data-c') === '1' ? 'evet' : 'hayir');
+      if (b.getAttribute('data-c') === '1') { loadPixel(); grantGoogle(); }
+      d.remove();
+    });
+    document.body.appendChild(d);
+    if (window.innerWidth < 821) d.style.bottom = '74px';
+  }
+  var c = getChoice();
+  loadGoogle(c === 'evet');
+  if (c === 'evet') { loadPixel(); }
+  else if (c === null) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else banner();
+  }
+})();
+</script>
+<!-- /Meta Pixel + Google Ads -->
+</head>
+<body>
+<header class="site-header">
+    <a href="index.html" class="logo"><span class="logo-badge"><img src="logo.png" alt="KC Mimarlık logo" class="logo-img"></span><span class="logo-text">KC MİMARLIK</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü"><span></span><span></span><span></span></button>
+    <nav id="siteNav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="projeler.html">Projeler</a>
+        <a href="blog.html">Blog</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+    </nav>
+</header>
+
+<div class="breadcrumb">
+    <a href="index.html">Ana Sayfa</a> / <a href="blog.html">Blog</a> / <span>Villa & Müstakil Ev</span>
+</div>
+<div class="project-title-block">
+    <div class="eyebrow">Villa & Müstakil Ev</div>
+    <h1>Eski Villayı Lüks Villaya Dönüştürmek: Yenilemede Nelere Yatırım Yapılmalı?</h1>
+    <div class="article-meta"><span><i class="fa-regular fa-calendar"></i>12 Aralık 2026</span><span><i class="fa-regular fa-clock"></i>9 dk okuma</span><span><i class="fa-solid fa-pen-nib"></i>KC Mimarlık</span></div>
+</div>
+<div class="project-cover"><img src="cekmekoy-villa-havuz-terasi.jpg" alt="KC Mimarlık villa projesi havuz terası"></div>
+<div class="svc-body" style="margin-top:30px">
+<p class="lead">İstanbul'daki villa sitelerinin önemli bir kısmı yıllar önce, o dönemin zevkine ve teknik imkânlarına göre yapıldı. Acarkent, Beykoz Konakları ve benzeri sitelerde evlerin yeri, arsası ve manzarası hâlâ eşsiz; ama kapalı mutfaklar, eski tesisat, yorgun cepheler ve dağınık aydınlatma bugünün lüks beklentisini karşılamıyor. İyi haber şu: doğru planlanmış bir yenilemeyle eski bir villa, yeni yapılmış bir evle yarışacak seviyeye gelebilir. Bu yazıda, eski villayı lüks bir eve dönüştürürken nereye yatırım yapmanın gerçekten fark yarattığını anlatıyoruz.</p>
+<nav class="toc"><strong>Bu yazıda</strong>
+<ol>
+<li><a href="#plan">Lüks, önce plandan başlar</a></li>
+<li><a href="#akilli">Akıllı ev sistemleri</a></li>
+<li><a href="#cephe">Cephe kaplaması ve doğramalar</a></li>
+<li><a href="#ic">Zemin, duvar ve aydınlatma</a></li>
+<li><a href="#mutfak">Mutfak, banyo ve ebeveyn süiti</a></li>
+<li><a href="#mobilya">Mobilya: özel ölçü ve hazır parça dengesi</a></li>
+<li><a href="#konfor">Görünmeyen lüks: ısıtma, soğutma ve tesisat</a></li>
+<li><a href="#bodrum">Bodrum, bahçe ve havuz</a></li>
+<li><a href="#site">Acarkent ve Beykoz Konakları gibi sitelerde dikkat edilecekler</a></li>
+<li><a href="#surec">Süreç ve bütçe</a></li>
+</ol></nav>
+
+<h2 id="plan">1. Lüks, önce plandan başlar</h2>
+<p>Pahalı malzeme, yanlış kurgulanmış bir planı kurtarmaz. Eski villalarda en sık gördüğümüz sorunlar; salondan kopuk kapalı mutfak, gün ışığı almayan koridorlar, küçük ve çok sayıda oda, ebeveyn yatak odasında banyo veya giyinme alanı olmaması. Yenilemenin ilk adımı, evin bugünkü yaşam tarzınıza göre yeniden kurgulanmasıdır:</p>
+<ul>
+<li>Mutfağı salona açıp ada tezgâhla birleştirmek, evin sosyal merkezini değiştirir.</li>
+<li>Kullanılmayan bir yatak odası; giyinme odasına, çalışma odasına veya ebeveyn banyosuna dönüşebilir.</li>
+<li>Bahçeye bakan duvarlarda açıklıkları büyütmek, iç mekânı terasla ve bahçeyle birleştirir.</li>
+<li>Giriş holü ve merdiven, villanın ilk izlenimidir; doğru ışık ve malzemeyle evin karakterini belirler.</li>
+</ul>
+<p>Duvar kaldırmadan önce taşıyıcı olup olmadığının bir inşaat mühendisi tarafından değerlendirilmesi şarttır. Bu yüzden işe mevcut evin ölçülüp çizilmesiyle (rölöve) ve 3D tasarımla başlamak, sonraki tüm kararları güvenli hâle getirir.</p>
+
+<h2 id="akilli">2. Akıllı ev sistemleri</h2>
+<p>Lüks bir villada akıllı ev, gösteriş için değil konfor ve güvenlik için kurulur. En çok fark yaratan başlıklar şunlar:</p>
+<ul>
+<li><strong>Aydınlatma senaryoları:</strong> "Akşam", "film", "misafir" gibi tek dokunuşla değişen ışık düzenleri; dimmerli gizli LED'ler.</li>
+<li><strong>Perde ve jaluzi kontrolü:</strong> Güneşe göre kendiliğinden açılıp kapanan motorlu perdeler, büyük cam yüzeyli villalarda hem konfor hem enerji tasarrufu sağlar.</li>
+<li><strong>İklimlendirme:</strong> Oda oda sıcaklık kontrolü; evden uzaktayken ısıtmanın telefonla yönetilmesi.</li>
+<li><strong>Güvenlik:</strong> Kamera, alarm, akıllı kilit ve görüntülü diyafon; site güvenliğiyle uyumlu çalışan bir altyapı.</li>
+<li><strong>Ses ve multimedya:</strong> Salona, terasa ve banyoya dağılan gömme hoparlörler, sinema odası altyapısı.</li>
+</ul>
+<p><strong>Kablolu mu, kablosuz mu?</strong> KNX gibi kablolu sistemler en güvenilir ve uzun ömürlü çözümdür; kapsamlı bir yenilemede elektrik tesisatıyla birlikte kurulması idealdir. Duvar kırmak istemediğiniz durumlarda kablosuz sistemlerle de iyi sonuç alınabilir. Hangisini seçerseniz seçin, akıllı ev altyapısını elektrik projesiyle birlikte baştan planlamak, sonradan eklemekten hem daha ucuz hem daha temizdir.</p>
+
+<h2 id="cephe">3. Cephe kaplaması ve doğramalar</h2>
+<figure><img src="cekmekoy-villa-kavisli-traverten-kose.jpg" alt="Traverten kaplı kavisli villa cephesi" loading="lazy"><figcaption>Traverten kaplı kavisli köşe; doğal taş, villaya zamansız bir görünüm kazandırır.</figcaption></figure>
+<p>Eski bir villanın yaşını en çok cephesi ele verir. Cephe yenilemesi hem görünümü hem de enerji performansını değiştirir:</p>
+<ul>
+<li><strong>Doğal taş (traverten, mermer, kireçtaşı):</strong> Zamansız ve prestijli; doğru detaylandırıldığında yıllarca bakım istemez.</li>
+<li><strong>Ahşap ve ahşap görünümlü kompozit paneller:</strong> Sıcak bir görünüm verir; özellikle ormanlık arazilerde villayı doğayla buluşturur.</li>
+<li><strong>Seramik ve kompozit cephe panelleri:</strong> Geniş ebatlı, modern ve hafif çözümler.</li>
+<li><strong>Isı yalıtımı (mantolama):</strong> Kaplama değişirken yalıtımı da yenilemek, ısıtma-soğutma giderini belirgin şekilde düşürür.</li>
+</ul>
+<p>Doğramalar cephenin parçasıdır. Isı yalıtımlı alüminyum doğramalar, ince profilli geniş sürgülü cam sistemler ve kaliteli camlar; hem manzarayı içeri alır hem de ısı ve ses yalıtımını artırır. Büyük açıklıklarda kaldır-sür veya katlanır sistemler, salonu terasla tek bir mekân hâline getirir.</p>
+
+<h2 id="ic">4. Zemin, duvar ve aydınlatma</h2>
+<p>İç mekânda lüks hissini en çok malzemenin bütünlüğü ve ışık belirler:</p>
+<ul>
+<li><strong>Zemin:</strong> Büyük ebatlı porselen veya doğal taş, açık planlı alanlarda derzleri azaltarak ferahlık verir; yatak odalarında masif veya çok katmanlı ahşap parke sıcaklık katar.</li>
+<li><strong>Duvar:</strong> Ahşap lambri, taş veya mermer görünümlü paneller, dekoratif sıva; odak duvarlarında doğru seçilmiş tek bir malzeme, birçok dekoratif objeden daha etkilidir.</li>
+<li><strong>Aydınlatma:</strong> Genel ışık, vurgu ışığı ve dekoratif ışığın birlikte tasarlandığı katmanlı bir aydınlatma; tavan ve dolap içlerinde gizli LED'ler. Merdiven ve galeri boşluklarında doğru seçilmiş bir avize, villanın imzası olabilir.</li>
+</ul>
+
+<h2 id="mutfak">5. Mutfak, banyo ve ebeveyn süiti</h2>
+<p>Yenileme bütçesinin en büyük payı genellikle bu alanlara gider ve en çok değer katan da onlardır.</p>
+<ul>
+<li><strong>Mutfak:</strong> Ada tezgâh, ankastre cihazlar, kiler veya arka mutfak (hazırlık mutfağı), doğal taş ya da yüksek dayanımlı tezgâh yüzeyleri.</li>
+<li><strong>Banyolar:</strong> Gömme rezervuar, duvardan yağmur duş, zemine gömülü duş tekneleri, çift lavabo, ısıtmalı zemin ve havlupan. Ebeveyn banyosunda küçük bir spa hissi.</li>
+<li><strong>Ebeveyn süiti:</strong> Yatak odası, giyinme odası ve banyonun bir arada kurgulandığı, evin geri kalanından ayrışan özel bir alan.</li>
+</ul>
+
+<h2 id="mobilya">6. Mobilya: özel ölçü ve hazır parça dengesi</h2>
+<figure><img src="cekmekoy-villa-ates-basi-oturma-alani.jpg" alt="Villa terasında ateş başı oturma alanı" loading="lazy"><figcaption>Dış mekân oturma alanları da iç mekân kadar özenle tasarlanmalı.</figcaption></figure>
+<p>Lüks bir villada sabit mobilyalar (giyinme odası, kitaplık, TV ünitesi, mutfak ve banyo dolapları) mekâna özel ölçüyle üretilmelidir; böylece duvar, tavan ve aydınlatmayla bütünleşir. Kanepe, yemek masası, sandalye ve aydınlatma gibi hareketli parçalarda ise iyi seçilmiş hazır ürünler veya tasarım markaları kullanılabilir. Mobilyayı tasarımın sonunda değil, plan aşamasında düşünmek; prizlerin, aydınlatmanın ve havalandırmanın doğru yere gelmesini sağlar.</p>
+
+<h2 id="konfor">7. Görünmeyen lüks: ısıtma, soğutma ve tesisat</h2>
+<p>Eski villalarda tesisat genellikle yenilenmesi gereken ilk şeydir; görünmez ama konforu doğrudan belirler.</p>
+<ul>
+<li><strong>Yerden ısıtma:</strong> Radyatörsüz, eşit dağılan ısı; büyük cam yüzeyli salonlarda özellikle etkili.</li>
+<li><strong>Isı pompası ve yüksek verimli sistemler:</strong> İşletme maliyetini düşürür, soğutmayla birlikte çalışabilir.</li>
+<li><strong>Gizli klima ve havalandırma:</strong> Asma tavana gizlenen kanallı sistemler, duvar tipi klimaların görüntü kirliliğini ortadan kaldırır.</li>
+<li><strong>Elektrik ve su tesisatı:</strong> Yeni cihaz yükünü taşıyacak elektrik altyapısı, su arıtma, hidrofor ve gerekiyorsa jeneratör veya güneş enerjisi altyapısı.</li>
+</ul>
+
+<h2 id="bodrum">8. Bodrum, bahçe ve havuz</h2>
+<p>Birçok eski villada bodrum kat depo olarak kullanılır. Doğru nem yalıtımı, havalandırma ve aydınlatmayla bu alan sinema odasına, şarap mahzenine, spor salonuna, misafir katına veya çalışma ofisine dönüşebilir. Bahçede ise peyzaj aydınlatması, dış mutfak ve barbekü alanı, pergola ve ateş başı oturma alanları villanın yaşanan metrekaresini artırır. Havuz çevresinde kaplama, aydınlatma ve havuz makine dairesinin yenilenmesi de çoğu zaman bu paketin parçasıdır.</p>
+
+<h2 id="site">9. Acarkent ve Beykoz Konakları gibi sitelerde dikkat edilecekler</h2>
+<p>Acarkent, Beykoz Konakları ve Beykoz'daki diğer villa siteleri gibi yönetimli sitelerde yenileme, müstakil bir arsadaki işten farklı ilerler:</p>
+<ul>
+<li><strong>Site yönetiminin kuralları:</strong> Çalışma saatleri, malzeme ve araç girişi, moloz tahliyesi ve şantiye düzeni için çoğu sitenin kuralları vardır. İş programını bu kurallara göre hazırlamak gerekir.</li>
+<li><strong>Dış görünüş:</strong> Cephe rengi ve kaplaması, doğrama, çatı, bahçe duvarı ve pergola gibi dışarıdan görünen değişiklikler genellikle yönetimin onayına bağlıdır. Sitenin mimari bütünlüğünü bozmayan ama evi yenileyen çözümler bulmak mimarın işidir.</li>
+<li><strong>Yasal izinler:</strong> Taşıyıcı sistemi, cepheyi veya yapının dış hatlarını etkileyen işlerde belediye izni gerekebilir. Bu konular işe başlamadan netleşmelidir.</li>
+<li><strong>Komşuluk:</strong> Uzun süren gürültülü işleri planlı bir takvimle yürütmek, sitede yaşayanlarla ilişkiyi korur.</li>
+</ul>
+<p>Beykoz'daki villa yenileme hizmetimizi <a href="beykoz-villa-yenileme.html">Beykoz villa yenileme ve tadilat</a> sayfamızda ayrıntılı anlattık.</p>
+
+<h2 id="surec">10. Süreç ve bütçe</h2>
+<p>Villa yenilemesinde bütçeyi büyüten şey çoğu zaman malzeme değil, plansızlıktır. Usta usta, oda oda ilerleyen bir tadilat; birbirine uymayan malzemeler, tekrar kırılan duvarlar ve uzayan bir şantiye demektir. Sağlıklı bir süreç şöyle ilerler:</p>
+<ol style="margin-left:22px;color:#ccc;line-height:1.9">
+<li><strong>Keşif ve rölöve:</strong> Mevcut evin ölçülmesi, tesisat ve yapı durumunun incelenmesi.</li>
+<li><strong>Tasarım ve 3D render:</strong> Tüm evin yenilenmiş hâlinin, malzeme ve renkleriyle görselleştirilmesi.</li>
+<li><strong>Metraj ve bütçe:</strong> Malzeme listesi ve iş kalemleriyle maliyetin baştan çıkarılması; öncelik sıralaması.</li>
+<li><strong>İzinler ve iş programı:</strong> Site yönetimi ve gerekiyorsa belediye süreçleri, iş takvimi.</li>
+<li><strong>Uygulama ve teslim:</strong> Tüm ekiplerin tek bir proje üzerinden yönetilmesi ve anahtar teslim.</li>
+</ol>
+<p>Bütçe sınırlıysa önce plan, tesisat ve yalıtım gibi sonradan değiştirmesi zor işlere; ardından mutfak, banyo ve aydınlatmaya; en son mobilya ve dekorasyona yatırım yapmak doğru sıralamadır. Yeni villa yapmayı düşünüyorsanız <a href="blog-villa-mustakil-ev-yaptirma-sureci.html">villa ve müstakil ev yaptırma sürecini</a> anlattığımız yazıya da göz atabilirsiniz.</p>
+
+<h2>Sık Sorulan Sorular</h2>
+<div class="faq-item"><h3>Eski villayı yenilemek mi, yıkıp yeniden yapmak mı mantıklı?</h3><p>Taşıyıcı sistem sağlamsa ve imar hakkınızı zaten büyük ölçüde kullanıyorsanız kapsamlı yenileme genellikle daha hızlı ve ekonomiktir. Yapı yorgunsa veya arsanın imar hakkı mevcut evden belirgin şekilde fazlaysa yeniden yapımı da hesaplamak gerekir.</p></div>
+<div class="faq-item"><h3>Akıllı ev sistemi için duvarları kırmak gerekir mi?</h3><p>Kablolu sistemler (örneğin KNX) en sağlam çözümdür ve kapsamlı yenilemede tesisatla birlikte kurulması idealdir. Kırım istemiyorsanız kablosuz sistemlerle aydınlatma, perde ve iklimlendirme kontrolü büyük ölçüde sağlanabilir.</p></div>
+<div class="faq-item"><h3>Villa sitesinde cephe kaplamasını değiştirebilir miyim?</h3><p>Çoğu villa sitesinde dış görünüşü etkileyen değişiklikler site yönetiminin onayına bağlıdır; bazı durumlarda belediye izni de gerekebilir. Malzeme ve rengi seçmeden önce yönetimle konuşmak gerekir.</p></div>
+<div class="faq-item"><h3>Villa yenileme ne kadar sürer?</h3><p>Kapsama göre değişir. Sadece mutfak ve banyolar birkaç haftada bitebilirken, tesisat, cephe ve bahçeyi de kapsayan bir yenileme birkaç ay sürebilir. Projenin önceden bitmiş olması süreyi ciddi şekilde kısaltır.</p></div>
+
+<p style="margin-top:30px">Villanızı yenilemeyi düşünüyorsanız <a href="villa-projesi.html">villa projesi</a> ve <a href="beykoz-villa-yenileme.html">villa yenileme</a> hizmetlerimize göz atın; tasarımı 3D render ile gösteriyor, uygulamayı da anahtar teslim yapıyoruz.</p>
+</div>
+<div class="cta-box">
+  <h2>Villanızı konuşalım</h2>
+  <p>Villanızın birkaç fotoğrafını gönderin, neyi değiştirmek istediğinizi anlatın; keşif için randevulaşalım ve yenilenmiş hâlini birlikte görelim.</p>
+  <div class="cta-btns">
+    <a class="wa" href="https://wa.me/905325861108" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp'tan yazın</a>
+    <a class="tel" href="tel:05325861108"><i class="fa-solid fa-phone"></i> 0532 586 11 08</a>
+  </div>
+</div>
+<div class="related"><h3>Diğer yazılar</h3><ul style="color:#ccc;line-height:2;margin-left:20px"><li><a href="blog-villa-mustakil-ev-yaptirma-sureci.html">Villa veya Müstakil Ev Yaptırma Süreci: Arsadan Anahtara Adım Adım</a></li><li><a href="blog-imar-durumu-nasil-ogrenilir.html">İmar Durumu Nasıl Öğrenilir ve Nasıl Okunur?</a></li><li><a href="blog-ticari-mekan-tasarimi-dikkat-edilecekler.html">Kafe, Klinik, Mağaza: Ticari Mekân Tasarlatırken Dikkat Edilecekler</a></li></ul></div>
+
+<div style="height:80px"></div>
+<section class="contact-footer" id="iletisim">
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h2>İletişim Bilgileri</h2>
+            <p>Projeleriniz hakkında görüşmek, sorularınızı iletmek veya ofisimizi ziyaret etmek için aşağıdaki kanallardan bize ulaşabilirsiniz.</p>
+            <div class="info-item"><i class="fa-solid fa-location-dot"></i><div><h4>Ofis Adresi</h4><p>Merkez mah. Ferah sk. No:7 D:5, Çekmeköy / İstanbul</p></div></div>
+            <div class="info-item"><i class="fa-solid fa-phone"></i><div><h4>Telefon</h4><p><a href="tel:05325861108">0532 586 11 08</a></p></div></div>
+            <div class="info-item"><i class="fa-solid fa-envelope"></i><div><h4>E-Posta</h4><p><a href="mailto:kadir@kcmimarlik.com">kadir@kcmimarlik.com</a></p></div></div>
+            <div class="info-item"><i class="fa-brands fa-whatsapp"></i><div><h4>WhatsApp Destek</h4><p><a href="https://wa.me/905325861108" target="_blank" rel="noopener">0532 586 11 08 üzerinden yazın</a></p></div></div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps?q=Cekmekoy%20KC%20Mimarlik%2C%20Merkez%20Mah.%20Ferah%20Sk.%20No%3A7%20D%3A5%20Cekmekoy%20Istanbul&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 KC Mimarlık. Tüm hakları saklıdır.</p>
+        <p class="svc-links" style="display:flex;gap:16px;flex-wrap:wrap;"><a href="villa-projesi.html" style="color:#999;text-decoration:none;">Villa Projesi</a><a href="beykoz-villa-yenileme.html" style="color:#999;text-decoration:none;">Villa Yenileme</a><a href="kentsel-donusum-projesi.html" style="color:#999;text-decoration:none;">Kentsel Dönüşüm</a><a href="ruhsat-projesi.html" style="color:#999;text-decoration:none;">Ruhsat Projesi</a><a href="eczane-tasarimi.html" style="color:#999;text-decoration:none;">Eczane Tasarımı</a><a href="dis-klinigi-projesi.html" style="color:#999;text-decoration:none;">Diş Kliniği Projesi</a><a href="cekmekoy-ic-mimarlik.html" style="color:#999;text-decoration:none;">İç Mimarlık</a></p>
+        <p class="svc-links" style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;"><span style="color:#777">Hizmet bölgeleri:</span><a href="umraniye-mimarlik-ofisi.html" style="color:#999;text-decoration:none;">Ümraniye</a><a href="sancaktepe-mimarlik-ofisi.html" style="color:#999;text-decoration:none;">Sancaktepe</a><a href="atasehir-mimarlik-ofisi.html" style="color:#999;text-decoration:none;">Ataşehir</a><a href="maltepe-mimarlik-ofisi.html" style="color:#999;text-decoration:none;">Maltepe</a><a href="uskudar-mimarlik-ofisi.html" style="color:#999;text-decoration:none;">Üsküdar</a><a href="beykoz-villa-projesi.html" style="color:#999;text-decoration:none;">Beykoz</a><a href="cekmekoy-ic-mimarlik.html" style="color:#999;text-decoration:none;">Çekmeköy</a></p>
+    </div>
+</section>
+
+<a href="https://wa.me/905325861108" target="_blank" rel="noopener" class="whatsapp-float"><i class="fa-brands fa-whatsapp"></i></a>
+    <script>var menuToggle = document.getElementById('menuToggle');
+        var siteNav = document.getElementById('siteNav');
+        if (menuToggle && siteNav) {
+            menuToggle.addEventListener('click', function () {
+                menuToggle.classList.toggle('open');
+                siteNav.classList.toggle('open');
+            });
+            siteNav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    menuToggle.classList.remove('open');
+                    siteNav.classList.remove('open');
+                });
+            });
+        }</script>
+</body>
+</html>
