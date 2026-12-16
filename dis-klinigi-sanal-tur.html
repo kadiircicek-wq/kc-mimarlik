@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diş Kliniği 360° Sanal Tur | KC Mimarlık</title>
 <meta name="description" content="KC Mimarlık Diş Kliniği projesinin 360° sanal turu: dış cepheden muayene odasına kadar mekânların içinde dolaşın.">
+<link rel="canonical" href="https://kcmimarlik.com/dis-klinigi-sanal-tur.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diş Kliniği 360° Sanal Tur | KC Mimarlık">
+<meta property="og:description" content="KC Mimarlık Diş Kliniği projesinin 360° sanal turu: dış cepheden muayene odasına kadar mekânların içinde dolaşın.">
+<meta property="og:image" content="https://kcmimarlik.com/dis-klinigi-projesi-dis-cephe-gunduz.jpg">
+<meta property="og:url" content="https://kcmimarlik.com/dis-klinigi-sanal-tur.html">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon-black.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +146,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <body>
 <div class="loading" id="loading">Sanal tur yükleniyor…</div>
 <canvas id="c"></canvas>
-<img id="snap" alt="">
+<img id="snap" alt="360° sanal tur görüntüsü">
 <div class="vig"></div>
 <div id="hs"></div>
 
@@ -235,7 +243,7 @@ async function go(id,via){
 
 /* navigation strip */
 (function(){const nav=document.getElementById('nav');NODES.forEach(n=>{const b=document.createElement('button');b._id=n.id;
-  b.innerHTML=`<img src="dis-klinigi-tur/${n.id}/p.jpg" alt=""><span>${n.name}</span>`;b.addEventListener('click',()=>go(n.id));nav.appendChild(b)})})();
+  b.innerHTML=`<img src="dis-klinigi-tur/${n.id}/p.jpg" alt="${n.name}"><span>${n.name}</span>`;b.addEventListener('click',()=>go(n.id));nav.appendChild(b)})})();
 
 /* look around: drag, pinch, wheel, keys */
 const pts=new Map();let pinch=null,auto=true;
